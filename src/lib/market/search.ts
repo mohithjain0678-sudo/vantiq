@@ -6,6 +6,11 @@ export type StockSearchResult = {
 
 const FETCH_TIMEOUT_MS = 4_000;
 
+const SEARCH_ALIASES: Record<string, string> = {
+  zomato: "eternal",
+  blinkit: "eternal",
+};
+
 // Same free, no-key Yahoo Finance endpoint family as ticker.ts's chart API —
 // this is the "search" sibling, used to resolve a typed company name/symbol
 // to real NSE-listed tickers instead of scoping search to a fixed list.
@@ -20,8 +25,9 @@ type YahooQuote = {
 };
 
 export async function searchStocks(query: string): Promise<StockSearchResult[]> {
-  const trimmed = query.trim();
-  if (trimmed.length < 2) return [];
+  const typed = query.trim();
+  if (typed.length < 2) return [];
+  const trimmed = SEARCH_ALIASES[typed.toLowerCase()] ?? typed;
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);

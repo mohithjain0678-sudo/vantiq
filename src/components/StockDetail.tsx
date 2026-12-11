@@ -47,6 +47,10 @@ const GENERIC_WORDS = new Set([
   "bharat", "hindustan", "adani", "mahindra", "larsen", "power", "steel", "oil", "gas", "life",
 ]);
 
+const EXTRA_NEWS_WORDS: Record<string, string[]> = {
+  ETERNAL: ["zomato", "blinkit"],
+};
+
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function escapeRegExp(s: string) {
@@ -158,7 +162,7 @@ export default function StockDetail({
   const name = history?.stats.name || symbol;
 
   const relatedNews = useMemo(() => {
-    const words = new Set<string>([symbol.toLowerCase()]);
+    const words = new Set<string>([symbol.toLowerCase(), ...(EXTRA_NEWS_WORDS[symbol] ?? [])]);
     const first = name.toLowerCase().split(/[^a-z0-9]+/)[0];
     if (first && first.length >= 4 && !GENERIC_WORDS.has(first)) words.add(first);
     const patterns = [...words].map((w) => new RegExp(`\\b${escapeRegExp(w)}\\b`, "i"));
