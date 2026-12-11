@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import AddHoldingForm from "./AddHoldingForm";
 
@@ -191,7 +192,10 @@ export default function PortfolioSection({ initialHoldings }: { initialHoldings:
               >
                 <div>
                   <p>
-                    {h.company_name} <span className="text-[color:var(--slate)]">({h.display_symbol})</span>
+                    <Link href={`/stock/${encodeURIComponent(h.display_symbol)}`} className="hover:text-[color:var(--brass)] transition-colors">
+                      {h.company_name}
+                    </Link>{" "}
+                    <span className="text-[color:var(--slate)]">({h.display_symbol})</span>
                   </p>
                   <p className="text-xs text-[color:var(--slate)]">
                     {h.quantity} shares @ ₹{h.buy_price.toLocaleString("en-IN")}

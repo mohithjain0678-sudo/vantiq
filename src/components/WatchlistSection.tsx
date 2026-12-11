@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 export type WatchItem = {
@@ -237,7 +238,12 @@ export default function WatchlistSection({ initialWatchlist }: { initialWatchlis
                 className="flex items-center justify-between border-b border-[color:var(--hairline)] pb-3 text-sm group"
               >
                 <div>
-                  <p>{item.company_name}</p>
+                  <Link
+                    href={`/stock/${encodeURIComponent(item.display_symbol)}`}
+                    className="hover:text-[color:var(--brass)] transition-colors"
+                  >
+                    {item.company_name}
+                  </Link>
                   <p className="text-xs text-[color:var(--slate)]">
                     {item.display_symbol}
                     {q?.stale ? " · stale price" : ""}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 type SearchResult = {
   name: string;
@@ -164,6 +165,12 @@ export default function StockSearch() {
               </p>
             </div>
           </div>
+          <Link
+            href={`/stock/${encodeURIComponent(selected.displaySymbol)}`}
+            className="block mt-2 pt-2 border-t border-[color:var(--hairline)] text-xs text-[color:var(--brass)] hover:underline"
+          >
+            View price history →
+          </Link>
         </div>
       )}
     </div>
