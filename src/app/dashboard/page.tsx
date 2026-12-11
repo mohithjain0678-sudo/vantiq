@@ -27,11 +27,17 @@ export default async function DashboardPage() {
     .select("*")
     .order("created_at", { ascending: false });
 
+  const { data: watchlist } = await supabase
+    .from("watchlist")
+    .select("*")
+    .order("created_at", { ascending: false });
+
   return (
     <DashboardClient
       initialTransactions={transactions ?? []}
       initialBudgets={budgets ?? []}
       initialHoldings={holdings ?? []}
+      initialWatchlist={watchlist ?? []}
       userEmail={user.email ?? ""}
     />
   );

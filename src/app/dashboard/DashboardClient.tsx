@@ -8,6 +8,7 @@ import NewsRadar from "@/components/NewsRadar";
 import AIBriefing from "@/components/AIBriefing";
 import StockSearch from "@/components/StockSearch";
 import PortfolioSection, { type Holding } from "@/components/PortfolioSection";
+import WatchlistSection, { type WatchItem } from "@/components/WatchlistSection";
 
 type Transaction = {
   id: string;
@@ -32,11 +33,13 @@ export default function DashboardClient({
   initialTransactions,
   initialBudgets,
   initialHoldings,
+  initialWatchlist,
   userEmail,
 }: {
   initialTransactions: Transaction[];
   initialBudgets: Budget[];
   initialHoldings: Holding[];
+  initialWatchlist: WatchItem[];
   userEmail: string;
 }) {
   const [transactions, setTransactions] = useState(initialTransactions);
@@ -198,7 +201,7 @@ export default function DashboardClient({
         <div className="grid md:grid-cols-3 gap-4 mb-10">
           <div className="border border-[color:var(--hairline)] rounded-sm p-5">
             <p className="text-sm text-[color:var(--slate)] mb-1">Balance</p>
-            <p className="font-display text-2xl">₹{balance.toLocaleString("en-IN")}</p>
+            <p className="font-display text-2xl">{balance < 0 ? "-" : ""}₹{Math.abs(balance).toLocaleString("en-IN")}</p>
           </div>
           <div className="border border-[color:var(--hairline)] rounded-sm p-5">
             <p className="text-sm text-[color:var(--slate)] mb-1">Income</p>
@@ -316,6 +319,8 @@ export default function DashboardClient({
             })}
           </div>
         </div>
+
+        <WatchlistSection initialWatchlist={initialWatchlist} />
 
         <PortfolioSection initialHoldings={initialHoldings} />
 

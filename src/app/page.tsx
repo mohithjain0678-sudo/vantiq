@@ -43,8 +43,8 @@ export default function Home() {
         </div>
 
         <div className="bg-[color:var(--ink-raised)] border border-[color:var(--hairline)] rounded-sm p-6">
-          <p className="text-xs text-[color:var(--slate)] mb-1">Today&apos;s briefing · 7:00 AM</p>
-          <h3 className="font-display text-xl mb-4">What moved this morning</h3>
+          <p className="text-xs text-[color:var(--brass)] mb-1">Sample preview · illustrative numbers</p>
+          <h3 className="font-display text-xl mb-4">What a morning briefing looks like</h3>
           <ul className="space-y-3 text-sm text-[color:var(--slate)]">
             <li className="flex justify-between border-b border-[color:var(--hairline)] pb-3">
               <span>Your food spending</span>
@@ -95,7 +95,8 @@ export default function Home() {
 
       <section id="pricing" className="px-6 md:px-12 py-20 border-t border-[color:var(--hairline)]">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display text-3xl mb-12">Start free. Pay for depth, not for outcomes.</h2>
+          <h2 className="font-display text-3xl mb-4">Start free. Pay for depth, not for outcomes.</h2>
+          <p className="text-sm text-[color:var(--slate)] mb-12">Everything is free during early access. Paid plans launch soon.</p>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="border border-[color:var(--hairline)] rounded-sm p-8">
               <p className="text-sm text-[color:var(--slate)] mb-1">Free</p>
@@ -123,9 +124,9 @@ export default function Home() {
               <ul className="space-y-2 text-sm text-[color:var(--slate)]">
                 <li>Everything in Pro</li>
                 <li>Unlimited watchlist</li>
-                <li>Unlimited AI research queries</li>
-                <li>Deeper stock fundamentals</li>
-                <li>Priority data refresh</li>
+                <li>Unlimited AI research queries <span className="text-xs text-[color:var(--brass)]">(coming soon)</span></li>
+                <li>Deeper stock fundamentals <span className="text-xs text-[color:var(--brass)]">(coming soon)</span></li>
+                <li>Priority data refresh <span className="text-xs text-[color:var(--brass)]">(coming soon)</span></li>
               </ul>
             </div>
           </div>
