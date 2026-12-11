@@ -1,8 +1,12 @@
+import { analyzeHeadline, type Tone } from "./tone";
+
 export type NewsItem = {
   title: string;
   source: string;
   link: string;
   publishedAt: string; // ISO string
+  tone?: Tone;
+  stocks?: string[];
 };
 
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 min — keeps us well under the 200 credits/day free tier
@@ -170,7 +174,9 @@ async function fetchNews(): Promise<{ items: NewsItem[]; error?: string }> {
     }
   }
 
-  const ranked = rankAndFilter(combined.filter((i) => !isAdviceStyle(i.title))).slice(0, 10);
+  const ranked = rankAndFilter(combined.filter((i) => !isAdviceStyle(i.title)))
+    .slice(0, 10)
+    .map((item) => ({ ...item, ...analyzeHeadline(item.title) }));
   return { items: ranked };
 }
 

@@ -7,7 +7,15 @@ type NewsItem = {
   source: string;
   link: string;
   publishedAt: string;
+  tone?: "positive" | "negative" | "neutral";
+  stocks?: string[];
 };
+
+const TONE_STYLE = {
+  positive: { label: "Positive tone", color: "var(--gain)" },
+  negative: { label: "Negative tone", color: "var(--loss)" },
+  neutral: { label: "Neutral tone", color: "var(--slate)" },
+} as const;
 
 function timeAgo(iso: string): string {
   const diffMs = Date.now() - new Date(iso).getTime();
@@ -83,13 +91,31 @@ export default function NewsRadar() {
               <p className="text-xs text-[color:var(--slate)] mt-1">
                 {item.source} · {timeAgo(item.publishedAt)}
               </p>
+              {(item.tone || (item.stocks && item.stocks.length > 0)) && (
+                <div className="flex flex-wrap items-center gap-2 mt-2">
+                  {item.tone && (
+                    <span className="flex items-center gap-1 text-xs" style={{ color: TONE_STYLE[item.tone].color }}>
+                      <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ backgroundColor: TONE_STYLE[item.tone].color }} />
+                      {TONE_STYLE[item.tone].label}
+                    </span>
+                  )}
+                  {item.stocks?.map((s) => (
+                    <span
+                      key={s}
+                      className="text-xs px-1.5 py-0.5 border border-[color:var(--hairline)] rounded-sm text-[color:var(--paper)]"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              )}
             </li>
           ))}
         </ul>
       )}
 
       <p className="text-xs text-[color:var(--slate)] mt-4 pt-4 border-t border-[color:var(--hairline)]">
-        Headlines only, for information. Not investment advice.
+        Tone tags describe the wording of a headline, not a view on any stock. Headlines only, for information. Not investment advice.
       </p>
     </div>
   );
