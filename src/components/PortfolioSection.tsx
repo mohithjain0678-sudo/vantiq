@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ImportHoldings from "@/components/ImportHoldings";
 import { createClient } from "@/lib/supabase/client";
 import AddHoldingForm from "./AddHoldingForm";
 
@@ -69,6 +70,11 @@ export default function PortfolioSection({ initialHoldings }: { initialHoldings:
     refreshQuotes(holdings);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  function handleImported(rows: Holding[]) {
+    setHoldings((prev) => [...rows, ...prev]);
+    refreshQuotes(rows);
+  }
 
   async function handleAdd(h: {
     displaySymbol: string;
@@ -243,6 +249,8 @@ export default function PortfolioSection({ initialHoldings }: { initialHoldings:
       )}
 
       <AddHoldingForm onAdd={handleAdd} submitting={submitting} />
+
+      <ImportHoldings existing={holdings} onImported={handleImported} />
 
       <p className="text-xs text-[color:var(--slate)] mt-4 pt-4 border-t border-[color:var(--hairline)]">
         Live NSE prices, for your own tracking. Not investment advice.
