@@ -8,6 +8,7 @@ import NewsRadar from "@/components/NewsRadar";
 import AIBriefing from "@/components/AIBriefing";
 import StockSearch from "@/components/StockSearch";
 import PortfolioSection, { type Holding } from "@/components/PortfolioSection";
+import AskVantiq from "@/components/AskVantiq";
 import WatchlistSection, { type WatchItem } from "@/components/WatchlistSection";
 import type { Access } from "@/lib/plans";
 
@@ -224,6 +225,8 @@ export default function DashboardClient({
         </div>
 
         <AIBriefing />
+
+        <AskVantiq dailyLimit={access.limits.askPerDay} />
 
         <NewsRadar />
 

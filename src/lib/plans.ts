@@ -6,6 +6,7 @@ export type Limits = {
   watchlist: number | null;
   budgets: boolean;
   fullBriefing: boolean;
+  askPerDay: number;
 };
 
 export type Access = {
@@ -23,9 +24,9 @@ export const FREE_BRIEFING_BULLETS = 2;
 const RANK: Record<Plan, number> = { free: 0, pro: 1, advanced: 2 };
 
 const LIMITS: Record<Plan, Limits> = {
-  free: { watchlist: 5, budgets: false, fullBriefing: false },
-  pro: { watchlist: 25, budgets: true, fullBriefing: true },
-  advanced: { watchlist: null, budgets: true, fullBriefing: true },
+  free: { watchlist: 5, budgets: false, fullBriefing: false, askPerDay: 3 },
+  pro: { watchlist: 25, budgets: true, fullBriefing: true, askPerDay: 20 },
+  advanced: { watchlist: null, budgets: true, fullBriefing: true, askPerDay: 50 },
 };
 
 const LABELS: Record<Plan, string> = {

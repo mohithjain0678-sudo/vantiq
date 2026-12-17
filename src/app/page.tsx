@@ -104,6 +104,7 @@ export default function Home() {
               <ul className="space-y-2 text-sm text-[color:var(--slate)]">
                 <li>Expense tracking, unlimited entries</li>
                 <li>Daily market briefing preview</li>
+                <li>3 Ask Vantiq questions a day</li>
                 <li>Watchlist up to 5 stocks</li>
               </ul>
             </div>
@@ -116,6 +117,7 @@ export default function Home() {
                 <li>Full daily briefing</li>
                 <li>Watchlist up to 25 stocks</li>
                 <li>Budget alerts</li>
+                <li>20 Ask Vantiq questions a day</li>
               </ul>
             </div>
             <div className="border border-[color:var(--hairline)] rounded-sm p-8">
@@ -124,7 +126,7 @@ export default function Home() {
               <ul className="space-y-2 text-sm text-[color:var(--slate)]">
                 <li>Everything in Pro</li>
                 <li>Unlimited watchlist</li>
-                <li>Unlimited AI research queries <span className="text-xs text-[color:var(--brass)]">(coming soon)</span></li>
+                <li>50 Ask Vantiq questions a day</li>
                 <li>Deeper stock fundamentals <span className="text-xs text-[color:var(--brass)]">(coming soon)</span></li>
                 <li>Priority data refresh <span className="text-xs text-[color:var(--brass)]">(coming soon)</span></li>
               </ul>
