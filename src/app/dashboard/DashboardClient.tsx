@@ -9,6 +9,7 @@ import AIBriefing from "@/components/AIBriefing";
 import StockSearch from "@/components/StockSearch";
 import PortfolioSection, { type Holding } from "@/components/PortfolioSection";
 import AskVantiq from "@/components/AskVantiq";
+import MonthlySummary from "@/components/MonthlySummary";
 import WatchlistSection, { type WatchItem } from "@/components/WatchlistSection";
 import type { Access } from "@/lib/plans";
 
@@ -37,6 +38,7 @@ export default function DashboardClient({
   initialHoldings,
   initialWatchlist,
   access,
+  initialSavingsTarget,
   userEmail,
 }: {
   initialTransactions: Transaction[];
@@ -44,6 +46,7 @@ export default function DashboardClient({
   initialHoldings: Holding[];
   initialWatchlist: WatchItem[];
   access: Access;
+  initialSavingsTarget: number | null;
   userEmail: string;
 }) {
   const [transactions, setTransactions] = useState(initialTransactions);
@@ -223,6 +226,8 @@ export default function DashboardClient({
             <p className="font-display text-2xl text-[color:var(--loss)]">₹{expense.toLocaleString("en-IN")}</p>
           </div>
         </div>
+
+        <MonthlySummary transactions={transactions} initialTarget={initialSavingsTarget} />
 
         <AIBriefing />
 

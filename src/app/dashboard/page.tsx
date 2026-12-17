@@ -39,6 +39,12 @@ export default async function DashboardPage() {
     .eq("user_id", user.id)
     .maybeSingle();
 
+  const { data: goal } = await supabase
+    .from("savings_goals")
+    .select("monthly_target")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
   const access = resolveAccess((profile as Profile) ?? null);
 
   return (
@@ -48,6 +54,7 @@ export default async function DashboardPage() {
       initialHoldings={holdings ?? []}
       initialWatchlist={watchlist ?? []}
       access={access}
+      initialSavingsTarget={goal ? Number(goal.monthly_target) : null}
       userEmail={user.email ?? ""}
     />
   );
