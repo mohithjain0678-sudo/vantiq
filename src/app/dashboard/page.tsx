@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import DashboardClient from "./DashboardClient";
+import { resolveAccess, type Profile } from "@/lib/plans";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -32,12 +33,21 @@ export default async function DashboardPage() {
     .select("*")
     .order("created_at", { ascending: false });
 
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("plan, trial_ends_at")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  const access = resolveAccess((profile as Profile) ?? null);
+
   return (
     <DashboardClient
       initialTransactions={transactions ?? []}
       initialBudgets={budgets ?? []}
       initialHoldings={holdings ?? []}
       initialWatchlist={watchlist ?? []}
+      access={access}
       userEmail={user.email ?? ""}
     />
   );

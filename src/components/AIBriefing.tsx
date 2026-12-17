@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 export default function AIBriefing() {
   const [bullets, setBullets] = useState<string[]>([]);
   const [status, setStatus] = useState<"loading" | "ok" | "empty">("loading");
+  const [preview, setPreview] = useState(false);
+  const [total, setTotal] = useState(0);
 
   useEffect(() => {
     let mounted = true;
@@ -16,6 +18,8 @@ export default function AIBriefing() {
         if (!mounted) return;
         if (Array.isArray(json.bullets) && json.bullets.length > 0) {
           setBullets(json.bullets);
+          setPreview(!!json.preview);
+          setTotal(Number(json.total) || json.bullets.length);
           setStatus("ok");
         } else {
           setStatus("empty");
@@ -57,6 +61,12 @@ export default function AIBriefing() {
             </li>
           ))}
         </ul>
+      )}
+
+      {status === "ok" && preview && (
+        <p className="text-xs text-[color:var(--brass)] mt-3">
+          Showing {bullets.length} of {total} points. The full briefing is part of Pro. Paid plans open soon.
+        </p>
       )}
 
       <p className="text-xs text-[color:var(--slate)] mt-4 pt-4 border-t border-[color:var(--hairline)]">

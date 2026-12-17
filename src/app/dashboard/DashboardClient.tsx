@@ -9,6 +9,7 @@ import AIBriefing from "@/components/AIBriefing";
 import StockSearch from "@/components/StockSearch";
 import PortfolioSection, { type Holding } from "@/components/PortfolioSection";
 import WatchlistSection, { type WatchItem } from "@/components/WatchlistSection";
+import type { Access } from "@/lib/plans";
 
 type Transaction = {
   id: string;
@@ -34,12 +35,14 @@ export default function DashboardClient({
   initialBudgets,
   initialHoldings,
   initialWatchlist,
+  access,
   userEmail,
 }: {
   initialTransactions: Transaction[];
   initialBudgets: Budget[];
   initialHoldings: Holding[];
   initialWatchlist: WatchItem[];
+  access: Access;
   userEmail: string;
 }) {
   const [transactions, setTransactions] = useState(initialTransactions);
@@ -52,6 +55,7 @@ export default function DashboardClient({
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const router = useRouter();
+  const budgetsLocked = !access.limits.budgets;
 
   const income = transactions
     .filter((t) => t.type === "income")
@@ -174,6 +178,12 @@ export default function DashboardClient({
         <a href="/" className="font-display text-xl shrink-0">Vantiq</a>
         <StockSearch />
         <div className="flex items-center gap-4 text-sm text-[color:var(--slate)] shrink-0">
+          <a
+            href="/#pricing"
+            className="text-xs border border-[color:var(--hairline)] rounded-sm px-2 py-0.5 text-[color:var(--brass)] hover:border-[color:var(--brass)] transition-colors"
+          >
+            {access.label}
+          </a>
           <span>{userEmail}</span>
           <button onClick={handleLogout} className="hover:text-paper transition-colors">
             Log out
@@ -182,7 +192,7 @@ export default function DashboardClient({
       </nav>
 
       <div className="max-w-5xl mx-auto px-6 md:px-12 py-10">
-        {overOrNearBudget.length > 0 && (
+        {!budgetsLocked && overOrNearBudget.length > 0 && (
           <div className="border border-[color:var(--loss)] bg-[color:var(--loss)]/10 rounded-sm px-5 py-3 mb-6 text-sm">
             <span className="text-[color:var(--loss)] font-medium">Budget alert: </span>
             <span>
@@ -259,6 +269,7 @@ export default function DashboardClient({
           </div>
         )}
 
+        {!budgetsLocked && (
         <div className="border border-[color:var(--hairline)] rounded-sm p-6 mb-8">
           <h2 className="font-display text-lg mb-4">Monthly budgets</h2>
           <div className="grid md:grid-cols-2 gap-4">
@@ -319,8 +330,17 @@ export default function DashboardClient({
             })}
           </div>
         </div>
+        )}
+        {budgetsLocked && (
+          <div className="border border-[color:var(--hairline)] rounded-sm p-6 mb-8">
+            <h2 className="font-display text-lg mb-2">Monthly budgets</h2>
+            <p className="text-sm text-[color:var(--slate)]">
+              Budget limits and alerts are part of the Pro plan. Paid plans open soon.
+            </p>
+          </div>
+        )}
 
-        <WatchlistSection initialWatchlist={initialWatchlist} />
+        <WatchlistSection initialWatchlist={initialWatchlist} limit={access.limits.watchlist} />
 
         <PortfolioSection initialHoldings={initialHoldings} />
 

@@ -19,7 +19,7 @@ type SearchResult = {
 
 type Quote = { price: string; change: number; stale?: boolean } | null;
 
-const MAX_ITEMS = 25;
+const HARD_CAP = 50;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -42,7 +42,13 @@ async function fetchQuote(item: WatchItem): Promise<Quote> {
   return null;
 }
 
-export default function WatchlistSection({ initialWatchlist }: { initialWatchlist: WatchItem[] }) {
+export default function WatchlistSection({
+  initialWatchlist,
+  limit,
+}: {
+  initialWatchlist: WatchItem[];
+  limit: number | null;
+}) {
   const [items, setItems] = useState(initialWatchlist);
   const [quotes, setQuotes] = useState<Record<string, Quote>>({});
   const [loadingQuotes, setLoadingQuotes] = useState(false);
@@ -113,8 +119,13 @@ export default function WatchlistSection({ initialWatchlist }: { initialWatchlis
 
   async function handleAdd(r: SearchResult) {
     setMessage("");
-    if (items.length >= MAX_ITEMS) {
-      setMessage(`Your watchlist is full (${MAX_ITEMS} stocks).`);
+    const cap = limit ?? HARD_CAP;
+    if (items.length >= cap) {
+      setMessage(
+        limit !== null
+          ? `Your plan allows up to ${limit} stocks on the watchlist. Paid plans open soon.`
+          : `Your watchlist is full (${HARD_CAP} stocks).`
+      );
       return;
     }
     if (items.some((i) => i.yahoo_symbol === r.yahooSymbol)) {
@@ -178,7 +189,14 @@ export default function WatchlistSection({ initialWatchlist }: { initialWatchlis
   return (
     <div className="border border-[color:var(--hairline)] rounded-sm p-6 mb-8">
       <div className="flex items-baseline justify-between mb-4">
-        <h2 className="font-display text-lg">Watchlist</h2>
+        <h2 className="font-display text-lg">
+          Watchlist
+          {limit !== null && (
+            <span className="text-xs text-[color:var(--slate)] ml-2">
+              {items.length} / {limit}
+            </span>
+          )}
+        </h2>
         {items.length > 0 && (
           <button
             onClick={() => refreshQuotes(items)}
